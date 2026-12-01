@@ -8,6 +8,7 @@ const couponsTableBody = document.getElementById('couponsTableBody');
 const getCoupons = document.getElementById('getCoupons');
 const allCoupons = document.getElementById('allCoupons');
 
+
 function readCoupons() {
   try {
     const stored = JSON.parse(localStorage.getItem(couponStorageKey));
