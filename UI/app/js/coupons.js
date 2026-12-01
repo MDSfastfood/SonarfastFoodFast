@@ -8,6 +8,7 @@ const couponsTableBody = document.getElementById('couponsTableBody');
 const getCoupons = document.getElementById('getCoupons');
 const allCoupons = document.getElementById('allCoupons');
 
+
 function readCoupons() {
   try {
     const stored = JSON.parse(localStorage.getItem(couponStorageKey));
@@ -47,10 +48,10 @@ function renderCoupons() {
 
 couponForm.onsubmit = (event) => {
   event.preventDefault();
-  const code = couponCodeAdmin.value.trim().toUpperCase();
-  const value = Number(couponValue.value);
+  const code = couponCodeAdmin.value.trim().toUpperCase(); // roja50 -> ROJA50
+  const value = Number(couponValue.value); // 50
   const existing = readCoupons();
-  if (!code || !Number.isFinite(value) || value <= 0 || (couponType.value === 'percentage' && value > 100)) {
+  if (!code || !Number.isFinite(value) || value < 0 || (couponType.value === 'percentage' && value > 100)) {
     couponAdminMsg.textContent = 'Enter a valid coupon';
     return;
   }
